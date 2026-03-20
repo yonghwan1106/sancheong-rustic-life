@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏔️ 산엔청 러스틱 라이프 — 제안내용 설명서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:15px;}
+
+/* ===== CSS VARIABLES ===== */
+:root{
+  --ink:#1a1a2e;
+  --forest:#2d6a4f;
+  --moss:#40916c;
+  --sage:#95d5b2;
+  --mist:#d8f3dc;
+  --cream:#fefae0;
+  --terracotta:#c1694f;
+  --gold:#dda15e;
+  --paper:#faf8f5;
+  --font-display:'Playfair Display',serif;
+  --font-korean:'Nanum Myeongjo',serif;
+  --font-body:'Nanum Gothic',sans-serif;
+}
+
+/* ===== BASE ===== */
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Grain overlay */
+body::after{
+  content:'';
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:0.035;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes slideRight{
+  from{opacity:0;transform:translateX(-60px);}
+  to{opacity:1;transform:translateX(0);}
+}
+@keyframes scaleIn{
+  from{opacity:0;transform:scale(0.85);}
+  to{opacity:1;transform:scale(1);}
+}
+@keyframes drawLine{
+  from{width:0;}
+  to{width:100%;}
+}
+@keyframes countUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+@keyframes mountainReveal1{
+  from{transform:translateY(100%);}
+  to{transform:translateY(0);}
+}
+@keyframes mountainReveal2{
+  from{transform:translateY(100%);}
+  to{transform:translateY(0);}
+}
+@keyframes mountainReveal3{
+  from{transform:translateY(100%);}
+  to{transform:translateY(0);}
+}
+@keyframes heroTextReveal{
+  from{opacity:0;transform:translateY(30px);letter-spacing:0.3em;}
+  to{opacity:1;transform:translateY(0);letter-spacing:0.08em;}
+}
+@keyframes quoteSlide{
+  from{opacity:0;transform:translateX(-30px);}
+  to{opacity:1;transform:translateX(0);}
+}
+@keyframes waveFloat{
+  0%,100%{transform:translateX(0);}
+  50%{transform:translateX(-20px);}
+}
+
+.animate{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.animate.visible{opacity:1;transform:translateY(0);}
+.animate-delay-1{transition-delay:0.1s;}
+.animate-delay-2{transition-delay:0.2s;}
+.animate-delay-3{transition-delay:0.3s;}
+.animate-delay-4{transition-delay:0.4s;}
+.animate-delay-5{transition-delay:0.5s;}
+.animate-delay-6{transition-delay:0.6s;}
+
+/* ===== COVER PAGE ===== */
+.cover{
+  min-height:100vh;
+  background:linear-gradient(160deg,#0a0f1a 0%,#0d1f15 25%,var(--ink) 60%,#1a2e1a 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  padding:60px 30px;
+}
+
+/* Mountain silhouettes */
+.mountain-layer{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  width:100%;
+}
+.mountain-layer-1{
+  height:320px;
+  background:var(--forest);
+  clip-path:polygon(0 100%,0 70%,5% 55%,10% 60%,18% 35%,25% 50%,30% 25%,38% 45%,42% 15%,48% 40%,55% 20%,60% 45%,68% 30%,75% 50%,80% 35%,88% 55%,92% 40%,100% 60%,100% 100%);
+  opacity:0.25;
+  animation:mountainReveal1 1.8s ease-out 0.3s both;
+}
+.mountain-layer-2{
+  height:250px;
+  background:var(--moss);
+  clip-path:polygon(0 100%,0 75%,8% 55%,15% 65%,22% 40%,30% 55%,38% 30%,45% 50%,52% 25%,58% 45%,65% 35%,72% 55%,80% 40%,85% 60%,92% 45%,100% 65%,100% 100%);
+  opacity:0.2;
+  animation:mountainReveal2 1.8s ease-out 0.6s both;
+}
+.mountain-layer-3{
+  height:180px;
+  background:var(--sage);
+  clip-path:polygon(0 100%,0 80%,10% 60%,20% 70%,30% 50%,40% 65%,50% 40%,60% 60%,70% 45%,80% 65%,90% 50%,100% 70%,100% 100%);
+  opacity:0.15;
+  animation:mountainReveal3 1.8s ease-out 0.9s both;
+}
+
+.cover-content{
+  position:relative;
+  z-index:2;
+  max-width:800px;
+}
+.cover-label{
+  font-family:var(--font-body);
+  font-size:0.8rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin-bottom:10px;
+  animation:fadeIn 1s ease 0.5s both;
+}
+.cover-emoji{
+  font-size:4rem;
+  display:block;
+  margin-bottom:20px;
+  animation:float 3s ease-in-out infinite;
+}
+.cover-title{
+  font-family:var(--font-korean);
+  font-weight:800;
+  font-size:3.8rem;
+  line-height:1.2;
+  margin-bottom:16px;
+  animation:heroTextReveal 1.2s ease-out 0.8s both;
+}
+.cover-subtitle{
+  font-family:var(--font-korean);
+  font-weight:400;
+  font-size:1.15rem;
+  color:var(--sage);
+  line-height:1.6;
+  margin-bottom:30px;
+  animation:fadeUp 1s ease 1.2s both;
+}
+.cover-context{
+  font-family:var(--font-body);
+  font-size:0.85rem;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:8px;
+  animation:fadeIn 1s ease 1.4s both;
+}
+.cover-tag{
+  display:inline-block;
+  font-family:var(--font-body);
+  font-size:0.75rem;
+  letter-spacing:0.15em;
+  color:var(--gold);
+  border:1px solid rgba(221,161,94,0.3);
+  padding:6px 20px;
+  border-radius:30px;
+  margin-bottom:40px;
+  animation:fadeIn 1s ease 1.5s both;
+}
+.cover-quote{
+  font-family:var(--font-korean);
+  font-style:italic;
+  font-size:1.1rem;
+  color:var(--cream);
+  border-left:3px solid var(--gold);
+  padding-left:20px;
+  text-align:left;
+  max-width:500px;
+  margin:0 auto 40px;
+  animation:quoteSlide 1s ease 1.8s both;
+}
+.cover-meta{
+  font-family:var(--font-body);
+  font-size:0.8rem;
+  color:rgba(255,255,255,0.4);
+  animation:fadeIn 1s ease 2s both;
+}
+.cover-meta span{margin:0 12px;}
+
+/* ===== WAVE DIVIDER ===== */
+.wave-divider{
+  width:100%;
+  overflow:hidden;
+  line-height:0;
+}
+.wave-divider svg{
+  display:block;
+  width:100%;
+  height:80px;
+}
+
+/* ===== LAYOUT ===== */
+.page-wrapper{
+  max-width:1060px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+/* ===== TABLE OF CONTENTS ===== */
+.toc{
+  background:var(--cream);
+  padding:80px 28px;
+  position:relative;
+}
+.toc-inner{
+  max-width:800px;
+  margin:0 auto;
+}
+.toc-title{
+  font-family:var(--font-display);
+  font-size:0.9rem;
+  letter-spacing:0.3em;
+  color:var(--moss);
+  text-transform:uppercase;
+  margin-bottom:40px;
+}
+.toc-list{
+  list-style:none;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.toc-item{
+  padding:18px 0;
+  border-bottom:1px solid rgba(45,106,79,0.1);
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+}
+.toc-item a{
+  text-decoration:none;
+  color:var(--ink);
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+  width:100%;
+  transition:color 0.3s;
+}
+.toc-item a:hover{color:var(--forest);}
+.toc-num{
+  font-family:var(--font-display);
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--sage);
+  min-width:40px;
+}
+.toc-text{
+  font-family:var(--font-korean);
+  font-size:1rem;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  padding:100px 0;
+  position:relative;
+}
+.section:nth-child(even){
+  background:var(--cream);
+}
+
+.section-inner{
+  max-width:1060px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+/* Chapter opener */
+.chapter-opener{
+  margin-bottom:60px;
+  position:relative;
+  padding-left:0;
+}
+.chapter-num{
+  font-family:var(--font-display);
+  font-size:8rem;
+  font-weight:900;
+  color:var(--mist);
+  line-height:0.8;
+  position:absolute;
+  top:-20px;
+  left:-10px;
+  z-index:0;
+  user-select:none;
+}
+.chapter-title{
+  font-family:var(--font-korean);
+  font-weight:800;
+  font-size:2.2rem;
+  color:var(--ink);
+  position:relative;
+  z-index:1;
+  padding-top:30px;
+  line-height:1.3;
+}
+.chapter-subtitle{
+  font-family:var(--font-body);
+  font-size:0.9rem;
+  color:var(--moss);
+  margin-top:8px;
+  position:relative;
+  z-index:1;
+  letter-spacing:0.05em;
+}
+.chapter-line{
+  width:60px;
+  height:3px;
+  background:var(--terracotta);
+  margin-top:20px;
+  position:relative;
+  z-index:1;
+}
+
+/* ===== QUOTE BLOCK ===== */
+.quote-block{
+  font-family:var(--font-korean);
+  font-size:1.2rem;
+  line-height:1.8;
+  color:var(--forest);
+  border-left:4px solid var(--gold);
+  padding:24px 30px;
+  background:linear-gradient(135deg,rgba(254,250,224,0.5),rgba(216,243,220,0.3));
+  margin:40px 0;
+  position:relative;
+}
+.quote-block::before{
+  content:'"';
+  font-family:var(--font-display);
+  font-size:4rem;
+  color:var(--sage);
+  position:absolute;
+  top:-10px;left:10px;
+  opacity:0.4;
+}
+
+/* ===== EDITORIAL TABLE ===== */
+.ed-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:30px 0;
+  font-size:0.9rem;
+}
+.ed-table thead th{
+  font-family:var(--font-korean);
+  font-weight:700;
+  text-align:left;
+  padding:14px 16px;
+  border-bottom:2px solid var(--forest);
+  color:var(--forest);
+  font-size:0.85rem;
+  letter-spacing:0.05em;
+}
+.ed-table tbody td{
+  padding:12px 16px;
+  border-bottom:1px solid rgba(45,106,79,0.08);
+  vertical-align:top;
+}
+.ed-table tbody tr:hover{
+  background:rgba(216,243,220,0.2);
+}
+.ed-table .accent-col{
+  border-left:3px solid var(--forest);
+  font-family:var(--font-korean);
+  font-weight:700;
+  color:var(--forest);
+  background:rgba(216,243,220,0.1);
+  white-space:nowrap;
+}
+.ed-table .num-col{
+  font-family:var(--font-display);
+  font-weight:700;
+  text-align:right;
+}
+
+/* ===== FROSTED GLASS BOX ===== */
+.glass-box{
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(45,106,79,0.1);
+  border-radius:16px;
+  padding:30px;
+  position:relative;
+}
+
+/* ===== FLOWCHART ===== */
+.flowchart{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:40px 0;
+}
+.flow-node{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(45,106,79,0.15);
+  border-radius:14px;
+  padding:20px 24px;
+  text-align:center;
+  font-family:var(--font-korean);
+  font-size:0.9rem;
+  min-width:140px;
+  position:relative;
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.flow-node:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 30px rgba(45,106,79,0.15);
+}
+.flow-node strong{display:block;color:var(--forest);font-size:1rem;}
+.flow-node small{color:var(--moss);font-size:0.8rem;}
+.flow-arrow{
+  font-size:1.5rem;
+  color:var(--sage);
+  font-weight:700;
+}
+.flow-arrow-down{
+  width:100%;
+  text-align:center;
+  font-size:1.5rem;
+  color:var(--sage);
+  padding:5px 0;
+}
+
+/* ===== SUBSCRIPTION CARDS ===== */
+.sub-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin:40px 0;
+}
+.sub-card{
+  background:var(--paper);
+  border-radius:20px;
+  padding:0;
+  overflow:hidden;
+  position:relative;
+  border:1px solid rgba(45,106,79,0.08);
+  transition:transform 0.4s,box-shadow 0.4s;
+}
+.sub-card:hover{
+  transform:translateY(-8px) rotate(-0.5deg);
+  box-shadow:0 20px 60px rgba(26,26,46,0.12);
+}
+.sub-card-header{
+  padding:30px 28px 20px;
+  position:relative;
+}
+.sub-card-emoji{
+  font-size:2.5rem;
+  display:block;
+  margin-bottom:10px;
+}
+.sub-card-tier{
+  font-family:var(--font-display);
+  font-size:0.85rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--moss);
+}
+.sub-card-price{
+  font-family:var(--font-display);
+  font-size:3rem;
+  font-weight:900;
+  color:var(--ink);
+  line-height:1;
+  margin:8px 0 4px;
+}
+.sub-card-price small{font-size:0.9rem;font-weight:400;color:var(--moss);}
+.sub-card-price-tag{
+  position:absolute;
+  top:20px;right:-8px;
+  background:var(--terracotta);
+  color:#fff;
+  font-family:var(--font-body);
+  font-size:0.7rem;
+  font-weight:700;
+  padding:5px 14px 5px 10px;
+  clip-path:polygon(10% 0%,100% 0%,100% 100%,10% 100%,0% 50%);
+}
+.sub-card-body{
+  padding:0 28px 28px;
+}
+.sub-card-body ul{
+  list-style:none;
+  font-size:0.85rem;
+  line-height:2;
+}
+.sub-card-body li::before{
+  content:'·';
+  color:var(--forest);
+  font-weight:900;
+  margin-right:8px;
+}
+.sub-card-target{
+  font-size:0.75rem;
+  color:var(--terracotta);
+  font-weight:700;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid rgba(45,106,79,0.08);
+}
+.sub-card.featured{
+  border:2px solid var(--forest);
+  background:linear-gradient(180deg,rgba(216,243,220,0.3),var(--paper));
+}
+.sub-card.featured .sub-card-price-tag{
+  background:var(--forest);
+}
+
+/* ===== CSS BAR CHART ===== */
+.bar-chart{
+  margin:40px 0;
+}
+.bar-row{
+  display:flex;
+  align-items:center;
+  margin-bottom:12px;
+  gap:12px;
+}
+.bar-label{
+  font-family:var(--font-korean);
+  font-size:0.85rem;
+  min-width:60px;
+  text-align:right;
+  color:var(--ink);
+}
+.bar-track{
+  flex:1;
+  height:32px;
+  background:rgba(216,243,220,0.3);
+  border-radius:16px;
+  overflow:hidden;
+  position:relative;
+}
+.bar-fill{
+  height:100%;
+  border-radius:16px;
+  background:linear-gradient(90deg,var(--forest),var(--moss));
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding-right:12px;
+  font-family:var(--font-display);
+  font-size:0.8rem;
+  font-weight:700;
+  color:#fff;
+  transition:width 1.5s ease;
+  width:0;
+}
+.bar-fill.animated{
+  /* width set inline */
+}
+.bar-value{
+  font-family:var(--font-display);
+  font-size:0.85rem;
+  font-weight:700;
+  color:var(--forest);
+  min-width:55px;
+}
+
+/* ===== KPI DASHBOARD ===== */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin:40px 0;
+}
+.kpi-card{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter:blur(10px);
+  border-radius:16px;
+  padding:28px 20px;
+  text-align:center;
+  border:1px solid rgba(45,106,79,0.06);
+  transition:transform 0.3s;
+}
+.kpi-card:hover{transform:scale(1.03);}
+.kpi-card:nth-child(1){grid-column:span 1;}
+.kpi-card:nth-child(2){grid-column:span 1;}
+.kpi-card.kpi-large{
+  grid-column:span 2;
+  background:linear-gradient(135deg,var(--forest),var(--moss));
+  color:#fff;
+}
+.kpi-number{
+  font-family:var(--font-display);
+  font-size:3rem;
+  font-weight:900;
+  line-height:1;
+  margin-bottom:6px;
+}
+.kpi-large .kpi-number{font-size:4rem;}
+.kpi-unit{
+  font-family:var(--font-body);
+  font-size:0.8rem;
+  opacity:0.7;
+}
+.kpi-label{
+  font-family:var(--font-korean);
+  font-size:0.85rem;
+  margin-top:8px;
+  opacity:0.8;
+}
+
+/* ===== FUNNEL ===== */
+.funnel{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  margin:50px auto;
+  max-width:700px;
+}
+.funnel-step{
+  padding:18px 30px;
+  text-align:center;
+  position:relative;
+  font-family:var(--font-korean);
+  color:#fff;
+  border-radius:60px;
+  margin-bottom:-8px;
+  z-index:1;
+  transition:transform 0.3s;
+}
+.funnel-step:hover{transform:scale(1.04);z-index:10;}
+.funnel-step:nth-child(1){
+  width:100%;background:var(--forest);font-size:1.1rem;z-index:4;
+}
+.funnel-step:nth-child(2){
+  width:78%;background:var(--moss);font-size:1rem;z-index:3;
+}
+.funnel-step:nth-child(3){
+  width:55%;background:var(--terracotta);font-size:0.95rem;z-index:2;
+}
+.funnel-step:nth-child(4){
+  width:35%;background:var(--gold);color:var(--ink);font-size:0.9rem;z-index:1;
+}
+.funnel-rate{
+  font-family:var(--font-display);
+  font-weight:700;
+  display:block;
+  margin-top:4px;
+  font-size:0.75rem;
+  opacity:0.8;
+}
+.funnel-connector{
+  width:2px;
+  height:20px;
+  background:var(--sage);
+  z-index:0;
+}
+
+/* ===== GANTT (River Metaphor) ===== */
+.gantt{
+  margin:40px 0;
+  overflow-x:auto;
+}
+.gantt table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.85rem;
+}
+.gantt th{
+  font-family:var(--font-body);
+  font-weight:700;
+  text-align:center;
+  padding:10px 8px;
+  color:var(--forest);
+  border-bottom:2px solid var(--forest);
+  font-size:0.8rem;
+}
+.gantt th:first-child{text-align:left;min-width:130px;}
+.gantt th:last-child{text-align:left;min-width:80px;}
+.gantt td{
+  padding:8px;
+  text-align:center;
+  border-bottom:1px solid rgba(45,106,79,0.06);
+  position:relative;
+}
+.gantt td:first-child{
+  text-align:left;
+  font-family:var(--font-korean);
+  font-weight:700;
+  font-size:0.82rem;
+  color:var(--ink);
+}
+.gantt td:last-child{
+  text-align:left;
+  font-size:0.75rem;
+  color:var(--moss);
+}
+.gantt-bar{
+  display:inline-block;
+  width:28px;
+  height:14px;
+  background:linear-gradient(90deg,var(--forest),var(--moss));
+  border-radius:7px;
+  box-shadow:0 2px 6px rgba(45,106,79,0.2);
+}
+
+/* ===== RISK CARDS ===== */
+.risk-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin:40px 0;
+}
+.risk-card{
+  background:rgba(255,255,255,0.8);
+  border-radius:14px;
+  padding:24px;
+  position:relative;
+  transition:transform 0.3s;
+}
+.risk-card:hover{transform:translateY(-4px);}
+.risk-card.risk-high{border-left:5px solid var(--terracotta);border-top:1px solid rgba(193,105,79,0.2);}
+.risk-card.risk-mid{border-left:4px solid var(--gold);border-top:1px solid rgba(221,161,94,0.2);}
+.risk-card.risk-low{border-left:3px solid var(--sage);border-top:1px solid rgba(149,213,178,0.2);}
+.risk-badge{
+  display:inline-block;
+  font-size:0.7rem;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.risk-high .risk-badge{background:rgba(193,105,79,0.15);color:var(--terracotta);}
+.risk-mid .risk-badge{background:rgba(221,161,94,0.15);color:#b8860b;}
+.risk-low .risk-badge{background:rgba(149,213,178,0.2);color:var(--moss);}
+.risk-title{
+  font-family:var(--font-korean);
+  font-weight:700;
+  font-size:1rem;
+  color:var(--ink);
+  margin-bottom:8px;
+}
+.risk-detail{font-size:0.82rem;color:#555;line-height:1.7;}
+
+/* ===== DONUT CHART (CSS) ===== */
+.donut-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:50px;
+  margin:40px 0;
+  flex-wrap:wrap;
+}
+.donut{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:conic-gradient(
+    var(--forest) 0deg 216deg,
+    var(--moss) 216deg 288deg,
+    var(--gold) 288deg 342deg,
+    var(--terracotta) 342deg 360deg
+  );
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.donut::after{
+  content:'';
+  width:120px;height:120px;
+  background:var(--paper);
+  border-radius:50%;
+  position:absolute;
+}
+.donut-center{
+  position:relative;z-index:1;
+  text-align:center;
+}
+.donut-center strong{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  color:var(--ink);
+  display:block;
+}
+.donut-center small{font-size:0.7rem;color:var(--moss);}
+.donut-legend{
+  list-style:none;
+  font-size:0.88rem;
+}
+.donut-legend li{
+  padding:8px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+}
+.donut-dot{
+  width:12px;height:12px;
+  border-radius:3px;
+  flex-shrink:0;
+}
+
+/* ===== IoT DIAGRAM ===== */
+.iot-diagram{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:20px;
+  align-items:center;
+  margin:40px 0;
+}
+.iot-house{
+  background:linear-gradient(135deg,var(--cream),#fff);
+  border:2px solid var(--forest);
+  border-radius:20px;
+  padding:24px;
+  position:relative;
+}
+.iot-house-title{
+  font-family:var(--font-korean);
+  font-weight:700;
+  color:var(--forest);
+  text-align:center;
+  margin-bottom:16px;
+  font-size:0.95rem;
+}
+.iot-devices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.iot-device{
+  background:rgba(255,255,255,0.9);
+  border:1px solid rgba(45,106,79,0.1);
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:0.78rem;
+  text-align:center;
+}
+.iot-hub{
+  background:var(--forest);
+  color:#fff;
+  border-radius:50%;
+  width:90px;height:90px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-size:0.7rem;
+  font-weight:700;
+  text-align:center;
+  box-shadow:0 4px 20px rgba(45,106,79,0.3);
+}
+.iot-endpoints{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.iot-endpoint{
+  background:rgba(255,255,255,0.8);
+  border:1px solid rgba(45,106,79,0.1);
+  border-radius:12px;
+  padding:12px 16px;
+  font-size:0.82rem;
+  font-family:var(--font-korean);
+}
+
+/* ===== COMPARISON TABLE ===== */
+.compare-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:30px 0;
+  font-size:0.85rem;
+}
+.compare-table thead th{
+  font-family:var(--font-korean);
+  font-weight:700;
+  text-align:center;
+  padding:14px 12px;
+  border-bottom:2px solid var(--forest);
+  color:var(--forest);
+  font-size:0.82rem;
+}
+.compare-table thead th:first-child{text-align:left;}
+.compare-table tbody td{
+  padding:10px 12px;
+  border-bottom:1px solid rgba(45,106,79,0.06);
+  text-align:center;
+}
+.compare-table tbody td:first-child{
+  text-align:left;
+  font-family:var(--font-korean);
+  font-weight:700;
+  color:var(--forest);
+}
+.compare-table .highlight-col{
+  background:rgba(216,243,220,0.15);
+}
+
+/* ===== STEPS ===== */
+.steps-flow{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin:40px 0;
+}
+.step-card{
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(8px);
+  border-radius:16px;
+  padding:28px 20px;
+  position:relative;
+  border:1px solid rgba(45,106,79,0.08);
+  transition:transform 0.3s;
+}
+.step-card:hover{transform:translateY(-6px);}
+.step-num{
+  font-family:var(--font-display);
+  font-size:3rem;
+  font-weight:900;
+  color:var(--mist);
+  position:absolute;
+  top:10px;right:16px;
+}
+.step-label{
+  font-family:var(--font-display);
+  font-size:0.7rem;
+  letter-spacing:0.15em;
+  color:var(--terracotta);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.step-title{
+  font-family:var(--font-korean);
+  font-weight:700;
+  font-size:1rem;
+  color:var(--forest);
+  margin-bottom:10px;
+}
+.step-list{
+  list-style:none;
+  font-size:0.82rem;
+  line-height:2;
+  color:#444;
+}
+.step-list li::before{content:'→ ';color:var(--moss);}
+.step-connector{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.5rem;
+  color:var(--sage);
+}
+
+/* ===== BEFORE/AFTER ===== */
+.before-after{
+  display:grid;
+  grid-template-columns:1fr 60px 1fr;
+  gap:0;
+  align-items:start;
+  margin:40px 0;
+}
+.ba-col{
+  background:rgba(255,255,255,0.8);
+  border-radius:16px;
+  padding:28px;
+}
+.ba-col.before{border:1px solid rgba(0,0,0,0.06);}
+.ba-col.after{border:2px solid var(--forest);background:rgba(216,243,220,0.15);}
+.ba-arrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  color:var(--forest);
+  height:100%;
+}
+.ba-title{
+  font-family:var(--font-korean);
+  font-weight:700;
+  font-size:1.1rem;
+  margin-bottom:16px;
+  text-align:center;
+}
+.ba-item{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  font-size:0.88rem;
+}
+.ba-val{font-family:var(--font-display);font-weight:700;}
+
+/* ===== APP FEATURES ===== */
+.app-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:30px 0;
+}
+.app-feature{
+  background:rgba(255,255,255,0.7);
+  border:1px solid rgba(45,106,79,0.08);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
+  font-size:0.82rem;
+  transition:transform 0.3s,background 0.3s;
+}
+.app-feature:hover{background:rgba(216,243,220,0.3);transform:translateY(-3px);}
+.app-feature-icon{font-size:1.5rem;display:block;margin-bottom:6px;}
+.app-feature-title{font-weight:700;color:var(--forest);margin-bottom:4px;font-size:0.85rem;}
+
+/* ===== SECTION WAVE ===== */
+.section-wave{
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  height:60px;
+}
+.section-wave svg{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:60px;
+}
+
+/* ===== SPREAD CARDS ===== */
+.spread-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin:40px 0;
+}
+.spread-card{
+  background:rgba(255,255,255,0.8);
+  border-radius:16px;
+  padding:28px;
+  border:1px solid rgba(45,106,79,0.08);
+  text-align:center;
+}
+.spread-phase{
+  font-family:var(--font-display);
+  font-size:0.75rem;
+  letter-spacing:0.15em;
+  color:var(--terracotta);
+  text-transform:uppercase;
+}
+.spread-period{
+  font-family:var(--font-korean);
+  font-weight:700;
+  font-size:1.2rem;
+  color:var(--ink);
+  margin:6px 0;
+}
+.spread-stat{
+  font-family:var(--font-display);
+  font-size:2.2rem;
+  font-weight:900;
+  color:var(--forest);
+  margin:10px 0;
+}
+.spread-detail{font-size:0.82rem;color:#666;}
+
+/* ===== REFERENCES ===== */
+.ref-list{
+  list-style:none;
+  counter-reset:ref;
+  margin:30px 0;
+}
+.ref-list li{
+  counter-increment:ref;
+  padding:12px 0 12px 40px;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  font-size:0.88rem;
+  position:relative;
+  line-height:1.7;
+}
+.ref-list li::before{
+  content:counter(ref);
+  font-family:var(--font-display);
+  font-weight:700;
+  color:var(--sage);
+  position:absolute;
+  left:0;
+  font-size:1.1rem;
+}
+
+/* ===== FOOTER ===== */
+.site-footer{
+  background:var(--ink);
+  color:rgba(255,255,255,0.5);
+  text-align:center;
+  padding:50px 28px;
+  font-size:0.85rem;
+  line-height:1.8;
+}
+.site-footer strong{
+  font-family:var(--font-korean);
+  color:var(--sage);
+  font-size:1rem;
+  display:block;
+  margin-top:10px;
+}
+
+/* ===== SUBSECTION HEADING ===== */
+.sub-heading{
+  font-family:var(--font-korean);
+  font-weight:700;
+  font-size:1.3rem;
+  color:var(--ink);
+  margin:50px 0 20px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--mist);
+  position:relative;
+}
+.sub-heading::after{
+  content:'';
+  position:absolute;
+  bottom:-2px;left:0;
+  width:40px;height:2px;
+  background:var(--terracotta);
+}
+
+.sub-heading-sm{
+  font-family:var(--font-korean);
+  font-weight:700;
+  font-size:1.05rem;
+  color:var(--forest);
+  margin:30px 0 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .sub-cards{grid-template-columns:1fr;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .kpi-card.kpi-large{grid-column:span 2;}
+  .steps-flow{grid-template-columns:1fr 1fr;}
+  .risk-grid{grid-template-columns:1fr;}
+  .iot-diagram{grid-template-columns:1fr;}
+  .before-after{grid-template-columns:1fr;}
+  .ba-arrow{transform:rotate(90deg);height:auto;padding:10px;}
+  .toc-list{grid-template-columns:1fr;}
+  .spread-grid{grid-template-columns:1fr;}
+  .app-grid{grid-template-columns:1fr 1fr;}
+  .cover-title{font-size:2.4rem;}
+  .chapter-num{font-size:5rem;}
+}
+@media(max-width:600px){
+  .steps-flow{grid-template-columns:1fr;}
+  .kpi-grid{grid-template-columns:1fr;}
+  .kpi-card.kpi-large{grid-column:span 1;}
+  .app-grid{grid-template-columns:1fr;}
+  .sub-cards{grid-template-columns:1fr;}
+  .cover-title{font-size:1.8rem;}
+}
+
+/* ===== PRINT ===== */
+@media print{
+  body{background:#fff;font-size:11pt;}
+  body::after{display:none;}
+  @page{size:A4;margin:15mm;}
+  .cover{min-height:auto;padding:40px 20px;page-break-after:always;}
+  .mountain-layer,.wave-divider{display:none;}
+  .section{padding:30px 0;page-break-inside:avoid;}
+  .animate{opacity:1!important;transform:none!important;transition:none!important;}
+  .sub-card:hover,.flow-node:hover,.kpi-card:hover,.risk-card:hover,.step-card:hover{transform:none;box-shadow:none;}
+  .bar-fill{transition:none;width:var(--w)!important;}
+  .glass-box{backdrop-filter:none;background:#f9f9f9;}
+  .site-footer{background:#333;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== COVER PAGE ===== -->
+<header class="cover">
+  <div class="mountain-layer mountain-layer-1"></div>
+  <div class="mountain-layer mountain-layer-2"></div>
+  <div class="mountain-layer mountain-layer-3"></div>
+  <div class="cover-content">
+    <span class="cover-label">생활인구유입 확대방안 | 제안내용 설명서</span>
+    <span class="cover-emoji">🏔️</span>
+    <h1 class="cover-title">산엔청 러스틱 라이프</h1>
+    <p class="cover-subtitle">빈집 재생 기반 '에코-스마트 세컨하우스'<br>구독 경제 모델</p>
+    <span class="cover-context">산청군 2026년 국민·공무원 아이디어 공모전 제안서 (붙임자료)</span><br>
+    <span class="cover-tag">생활인구유입 확대방안 | 제안내용 설명서</span>
+    <blockquote class="cover-quote">
+      "삶의 터전을 옮기지 않아도, 산청이 내 두 번째 집이 됩니다"
+    </blockquote>
+    <div class="cover-meta">
+      <span>2026. 03.</span><span>제안자: [성명]</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== TABLE OF CONTENTS ===== -->
+<nav class="toc" id="toc">
+  <div class="toc-inner animate">
+    <p class="toc-title">Contents</p>
+    <ol class="toc-list">
+      <li class="toc-item"><a href="#sec1"><span class="toc-num">01</span><span class="toc-text">핵심 요약 Executive Summary</span></a></li>
+      <li class="toc-item"><a href="#sec2"><span class="toc-num">02</span><span class="toc-text">현황 진단</span></a></li>
+      <li class="toc-item"><a href="#sec3"><span class="toc-num">03</span><span class="toc-text">제안 핵심</span></a></li>
+      <li class="toc-item"><a href="#sec4"><span class="toc-num">04</span><span class="toc-text">경제성 분석</span></a></li>
+      <li class="toc-item"><a href="#sec5"><span class="toc-num">05</span><span class="toc-text">실행 로드맵</span></a></li>
+      <li class="toc-item"><a href="#sec6"><span class="toc-num">06</span><span class="toc-text">기대효과</span></a></li>
+      <li class="toc-item"><a href="#sec7"><span class="toc-num">07</span><span class="toc-text">확산 가능성</span></a></li>
+      <li class="toc-item"><a href="#sec8"><span class="toc-num">08</span><span class="toc-text">계속성</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ========== SECTION 1: 핵심 요약 ========== -->
+<section class="section" id="sec1">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">01</span>
+      <h2 class="chapter-title">핵심 요약</h2>
+      <p class="chapter-subtitle">Executive Summary</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <div class="quote-block animate animate-delay-1">
+      빈집을 넷플릭스처럼 구독하는 시대 — 전국 최초 '구독형 빈집 행정' 모델
+    </div>
+
+    <!-- Overview Table -->
+    <table class="ed-table animate animate-delay-2">
+      <thead>
+        <tr><th style="width:140px;">항목</th><th>내용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="accent-col">제안명</td><td>빈집 재생 기반 '에코-스마트 세컨하우스' 구독 경제 모델</td></tr>
+        <tr><td class="accent-col">핵심 컨셉</td><td>방치 빈집 → IoT 스마트홈으로 재생 → 도시민 대상 월정액 구독 서비스</td></tr>
+        <tr><td class="accent-col">법적 근거</td><td>「빈집 및 소규모주택 정비에 관한 특례법」, 산청군 빈집정비 조례</td></tr>
+        <tr><td class="accent-col">목표 수혜자</td><td>5도2촌 희망 도시민 / 프리랜서·원격근무자 / 예비 귀농귀촌인</td></tr>
+        <tr><td class="accent-col">구독료</td><td>월 15만~40만 원 (등급별 차등)</td></tr>
+        <tr><td class="accent-col">핵심 KPI</td><td>3년 내 구독자 300명 · 연간 지역 소비 유발 12억 원 · 전입 전환율 15%</td></tr>
+        <tr><td class="accent-col">소요 예산</td><td>3년간 총 28.5억 원 (국비 60% + 도비 20% + 군비 20%)</td></tr>
+        <tr><td class="accent-col">손익분기점</td><td>운영 30개월차 (2028년 하반기)</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Ecosystem Flowchart -->
+    <h3 class="sub-heading animate">생태계 순환 구조</h3>
+    <div class="flowchart animate animate-delay-1">
+      <div class="flow-node"><strong>방치 빈집</strong><small>유휴 자원</small></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node"><strong>리모델링+스마트화</strong><small>IoT · 태양광</small></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node"><strong>에코-스마트 세컨하우스</strong><small>구독 상품화</small></div>
+    </div>
+    <div class="flowchart animate animate-delay-2">
+      <div class="flow-node" style="border-color:var(--terracotta);">
+        <strong>구독 서비스 플랫폼</strong>
+        <small>라이트 15만 / 스탠다드 25만 / 패밀리 40만</small>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node"><strong>지역 경제 선순환</strong><small>소비 유발</small></div>
+    </div>
+    <div class="flowchart animate animate-delay-3">
+      <div class="flow-node"><strong>관광객</strong></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node"><strong>관계인구</strong></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node"><strong>생활인구</strong></div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node" style="background:var(--forest);color:#fff;border-color:var(--forest);"><strong style="color:#fff;">정주인구</strong></div>
+    </div>
+
+    <!-- Why Subscription -->
+    <h3 class="sub-heading animate">왜 '구독'인가?</h3>
+    <table class="compare-table animate animate-delay-1">
+      <thead>
+        <tr><th>비교</th><th>기존 빈집 정책</th><th class="highlight-col">구독 모델</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>"전입하세요" → 높은 심리적 장벽</td><td>높은 진입 장벽</td><td class="highlight-col">"구독하세요" → 가볍게 시작</td></tr>
+        <tr><td>계약 방식</td><td>2년 장기 계약 → 부담</td><td class="highlight-col">월 단위 구독 → 유연</td></tr>
+        <tr><td>빈집 인식</td><td>빈집 = 복지 시설</td><td class="highlight-col">빈집 = 트렌디한 라이프스타일 상품</td></tr>
+        <tr><td>지속성</td><td>행정 주도 → 지속성 약함</td><td class="highlight-col">구독 수익 → 자생적 수익 모델</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 2: 현황 진단 ========== -->
+<section class="section" id="sec2">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">02</span>
+      <h2 class="chapter-title">현황 진단</h2>
+      <p class="chapter-subtitle">Current Status Analysis</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <!-- 2-1 빈집 증가 추이 -->
+    <h3 class="sub-heading animate">2-1. 빈집 증가 추이</h3>
+
+    <div class="bar-chart animate animate-delay-1">
+      <div class="bar-row">
+        <span class="bar-label">2020</span>
+        <div class="bar-track">
+          <div class="bar-fill" data-width="40%" style="--w:40%">10.0%</div>
+        </div>
+        <span class="bar-value">1,800채</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2022</span>
+        <div class="bar-track">
+          <div class="bar-fill" data-width="52%" style="--w:52%">12.0%</div>
+        </div>
+        <span class="bar-value">2,100채</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2024</span>
+        <div class="bar-track">
+          <div class="bar-fill" data-width="70%" style="--w:70%">14.5%</div>
+        </div>
+        <span class="bar-value">2,500채</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">2026</span>
+        <div class="bar-track">
+          <div class="bar-fill" data-width="88%" style="--w:88%;background:linear-gradient(90deg,var(--terracotta),#e07050);">16.5%</div>
+        </div>
+        <span class="bar-value">2,800채</span>
+      </div>
+    </div>
+
+    <table class="ed-table animate animate-delay-2">
+      <thead><tr><th>연도</th><th>총 주택 수</th><th>빈집 수</th><th>빈집 비율</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">2020</td><td>약 18,000</td><td class="num-col">약 1,800</td><td class="num-col">10.0%</td><td>전국 농촌 평균</td></tr>
+        <tr><td class="accent-col">2022</td><td>약 17,500</td><td class="num-col">약 2,100</td><td class="num-col">12.0%</td><td>지리산터널 개통</td></tr>
+        <tr><td class="accent-col">2024</td><td>약 17,200</td><td class="num-col">약 2,500</td><td class="num-col">14.5%</td><td>고령화 가속</td></tr>
+        <tr><td class="accent-col">2026</td><td>약 17,000</td><td class="num-col">약 2,800</td><td class="num-col">16.5%</td><td>정책 개입 시급</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 빈집 등급별 분포 -->
+    <h4 class="sub-heading-sm animate">빈집 등급별 분포</h4>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>등급</th><th>상태</th><th>비율</th><th>추정 호수</th><th>활용</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">1등급</td><td>즉시 입주</td><td class="num-col">20%</td><td class="num-col">560채</td><td>✅ 구독 우선</td></tr>
+        <tr><td class="accent-col">2등급</td><td>리모델링 필요</td><td class="num-col">35%</td><td class="num-col">980채</td><td>✅ 그린홈 연계</td></tr>
+        <tr><td class="accent-col">3등급</td><td>대수선</td><td class="num-col">30%</td><td class="num-col">840채</td><td>△ 검토</td></tr>
+        <tr><td class="accent-col">4등급</td><td>철거</td><td class="num-col">15%</td><td class="num-col">420채</td><td>✗ 철거 후 활용</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 2-2 기존 정책 vs 구독 모델 -->
+    <h3 class="sub-heading animate">2-2. 기존 정책 vs 구독 모델</h3>
+    <table class="compare-table animate animate-delay-1">
+      <thead><tr><th>구분</th><th>기존</th><th>한계</th><th class="highlight-col">구독 모델</th></tr></thead>
+      <tbody>
+        <tr><td>대상</td><td>전입 전제</td><td>수도권 불가</td><td class="highlight-col">생활인구 유입</td></tr>
+        <tr><td>계약</td><td>2~6년 장기</td><td>구속 부담</td><td class="highlight-col">월 단위</td></tr>
+        <tr><td>시설</td><td>기본 수리</td><td>보안 불안</td><td class="highlight-col">IoT 원격 관리</td></tr>
+        <tr><td>부가</td><td>없음</td><td>연계 부재</td><td class="highlight-col">텃밭·한방·배송</td></tr>
+        <tr><td>수익</td><td>없음</td><td>지속 불가</td><td class="highlight-col">구독료 자생</td></tr>
+        <tr><td>데이터</td><td>입주자 관리</td><td>측정 어려움</td><td class="highlight-col">퍼널 추적</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 고흥 vs 산청 -->
+    <h4 class="sub-heading-sm animate">벤치마크: 고흥 vs 산청</h4>
+    <table class="compare-table animate animate-delay-1">
+      <thead><tr><th>항목</th><th>고흥스테이</th><th class="highlight-col">산엔청 러스틱 라이프</th></tr></thead>
+      <tbody>
+        <tr><td>시작</td><td>2024</td><td class="highlight-col">2026 (제안)</td></tr>
+        <tr><td>모델</td><td>빈집 단기 임대</td><td class="highlight-col">빈집 구독 서비스 (전국 최초)</td></tr>
+        <tr><td>비용</td><td>월 1만 원</td><td class="highlight-col">월 15~40만 원</td></tr>
+        <tr><td>스마트홈</td><td>✗</td><td class="highlight-col">✅ IoT 풀패키지</td></tr>
+        <tr><td>부가</td><td>기본 주거</td><td class="highlight-col">✅ 텃밭·한방·배송·축제</td></tr>
+        <tr><td>타깃</td><td>귀농귀촌</td><td class="highlight-col">5도2촌+원격근무+가족</td></tr>
+        <tr><td>수익</td><td>재정 의존</td><td class="highlight-col">구독료 자생</td></tr>
+        <tr><td>데이터</td><td>기본 관리</td><td class="highlight-col">퍼널 전과정 추적</td></tr>
+        <tr><td>확장성</td><td>지역 한정</td><td class="highlight-col">전국 표준 모델</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 3: 제안 핵심 ========== -->
+<section class="section" id="sec3">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">03</span>
+      <h2 class="chapter-title">제안 핵심</h2>
+      <p class="chapter-subtitle">Core Proposal</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <!-- 3-1 4-Step Flow -->
+    <h3 class="sub-heading animate">3-1. 사업 프로세스 4단계</h3>
+    <div class="steps-flow animate animate-delay-1">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <span class="step-label">Step 1</span>
+        <h4 class="step-title">빈집 발굴 & 계약</h4>
+        <ul class="step-list">
+          <li>소유주 무상 임대</li>
+          <li>1~2등급 선정</li>
+          <li>최대 6년</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <span class="step-label">Step 2</span>
+        <h4 class="step-title">스마트 리모델링</h4>
+        <ul class="step-list">
+          <li>그린홈 연계</li>
+          <li>태양광+단열</li>
+          <li>IoT 설비</li>
+          <li>안전 점검</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <span class="step-label">Step 3</span>
+        <h4 class="step-title">구독자 매칭</h4>
+        <ul class="step-list">
+          <li>앱 구독 신청</li>
+          <li>등급 선택</li>
+          <li>비대면 입주</li>
+          <li>커뮤니티</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <span class="step-num">04</span>
+        <span class="step-label">Step 4</span>
+        <h4 class="step-title">지역 경제 선순환</h4>
+        <ul class="step-list">
+          <li>마트·시장·카페 소비</li>
+          <li>농산물 직거래</li>
+          <li>축제 참여</li>
+          <li>전입 전환</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Netflix/SOCAR Comparison -->
+    <h4 class="sub-heading-sm animate">구독 경제 비유</h4>
+    <table class="compare-table animate animate-delay-1">
+      <thead><tr><th>비유</th><th>넷플릭스</th><th>쏘카</th><th class="highlight-col">산엔청</th></tr></thead>
+      <tbody>
+        <tr><td>대상</td><td>영상</td><td>자동차</td><td class="highlight-col">전원주택+라이프스타일</td></tr>
+        <tr><td>가치</td><td>소유없이 시청</td><td>소유없이 이동</td><td class="highlight-col">소유없이 전원생활</td></tr>
+        <tr><td>등급</td><td>베이직·스탠다드·프리미엄</td><td>라이트·스마트·플러스</td><td class="highlight-col">라이트·스탠다드·패밀리</td></tr>
+        <tr><td>해지</td><td>언제든</td><td>언제든</td><td class="highlight-col">언제든</td></tr>
+        <tr><td>Lock-in</td><td>오리지널 콘텐츠</td><td>패키지 할인</td><td class="highlight-col">텃밭·커뮤니티·마일리지</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 3-2 Subscription Tier Cards -->
+    <h3 class="sub-heading animate">3-2. 구독 등급 상세</h3>
+    <div class="sub-cards animate animate-delay-1">
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-card-emoji">🌙</span>
+          <span class="sub-card-tier">Light</span>
+          <div class="sub-card-price">15<small>만원/월</small></div>
+          <div class="sub-card-price-tag">10일/월</div>
+        </div>
+        <div class="sub-card-body">
+          <ul>
+            <li>소형 33~50㎡</li>
+            <li>세컨하우스 + 주차</li>
+            <li>스마트 도어록 · 원격 보일러</li>
+          </ul>
+          <div class="sub-card-target">추천: 2030 프리랜서</div>
+        </div>
+      </div>
+
+      <div class="sub-card featured">
+        <div class="sub-card-header">
+          <span class="sub-card-emoji">🌿</span>
+          <span class="sub-card-tier">Standard</span>
+          <div class="sub-card-price">25<small>만원/월</small></div>
+          <div class="sub-card-price-tag">15일/월</div>
+        </div>
+        <div class="sub-card-body">
+          <ul>
+            <li>중형 50~85㎡</li>
+            <li>+ 텃밭 10㎡ + 족욕 2회</li>
+            <li>+ CCTV · 스마트 조명</li>
+          </ul>
+          <div class="sub-card-target">추천: 4050 직장인</div>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-card-header">
+          <span class="sub-card-emoji">👨‍👩‍👧‍👦</span>
+          <span class="sub-card-tier">Family</span>
+          <div class="sub-card-price">40<small>만원/월</small></div>
+          <div class="sub-card-price-tag">상시</div>
+        </div>
+        <div class="sub-card-body">
+          <ul>
+            <li>대형 85㎡+</li>
+            <li>+ 텃밭 30㎡ + 농산물 배송 + 축제 VIP</li>
+            <li>IoT 풀패키지</li>
+          </ul>
+          <div class="sub-card-target">추천: 학부모·시니어</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Summary -->
+    <table class="compare-table animate animate-delay-2">
+      <thead>
+        <tr><th>구분</th><th>라이트</th><th class="highlight-col">스탠다드</th><th>패밀리</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>구독료</td><td>15만</td><td class="highlight-col">25만</td><td>40만</td></tr>
+        <tr><td>일수</td><td>10일</td><td class="highlight-col">15일</td><td>상시</td></tr>
+        <tr><td>규모</td><td>소형</td><td class="highlight-col">중형</td><td>대형</td></tr>
+        <tr><td>텃밭</td><td>✗</td><td class="highlight-col">10㎡</td><td>30㎡</td></tr>
+        <tr><td>농산물</td><td>✗</td><td class="highlight-col">✗</td><td>✅ 월1회</td></tr>
+        <tr><td>한방</td><td>✗</td><td class="highlight-col">월2회</td><td>월4회</td></tr>
+        <tr><td>축제</td><td>✗</td><td class="highlight-col">✗</td><td>연4회</td></tr>
+        <tr><td>IoT</td><td>기본</td><td class="highlight-col">확장</td><td>풀패키지</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 3-3 IoT Smart Home -->
+    <h3 class="sub-heading animate">3-3. IoT 스마트홈 시스템</h3>
+    <div class="iot-diagram animate animate-delay-1">
+      <div class="iot-house">
+        <div class="iot-house-title">☀️ 태양광 패널 → 🏠 세컨하우스</div>
+        <div class="iot-devices">
+          <div class="iot-device">🔐 스마트 도어록</div>
+          <div class="iot-device">🌡️ 원격 보일러</div>
+          <div class="iot-device">📹 CCTV</div>
+          <div class="iot-device">💡 스마트 조명</div>
+          <div class="iot-device">⚡ 에너지 모니터</div>
+          <div class="iot-device">🌬️ 공기질 센서</div>
+        </div>
+      </div>
+      <div class="iot-hub">IoT Hub<br><small>WiFi/LTE</small></div>
+      <div class="iot-endpoints">
+        <div class="iot-endpoint">📱 <strong>구독자 앱</strong></div>
+        <div class="iot-endpoint">🏛️ <strong>산청군 관제센터</strong></div>
+        <div class="iot-endpoint">🔧 <strong>유지보수 대시보드</strong></div>
+      </div>
+    </div>
+
+    <!-- App Features -->
+    <h4 class="sub-heading-sm animate">앱 주요 기능</h4>
+    <div class="app-grid animate animate-delay-1">
+      <div class="app-feature">
+        <span class="app-feature-icon">🔐</span>
+        <div class="app-feature-title">스마트 출입</div>
+        비밀번호·NFC·생체인증 비대면
+      </div>
+      <div class="app-feature">
+        <span class="app-feature-icon">🌡️</span>
+        <div class="app-feature-title">원격 제어</div>
+        보일러·조명·에어컨 사전 가동
+      </div>
+      <div class="app-feature">
+        <span class="app-feature-icon">📹</span>
+        <div class="app-feature-title">실시간 모니터</div>
+        침입 감지 푸시 알림
+      </div>
+      <div class="app-feature">
+        <span class="app-feature-icon">⚡</span>
+        <div class="app-feature-title">에너지</div>
+        태양광·전기 실시간
+      </div>
+      <div class="app-feature">
+        <span class="app-feature-icon">📅</span>
+        <div class="app-feature-title">예약</div>
+        일정 등록·변경
+      </div>
+      <div class="app-feature">
+        <span class="app-feature-icon">🛒</span>
+        <div class="app-feature-title">마켓</div>
+        농산물·체험 앱내 예약
+      </div>
+    </div>
+
+    <!-- 3-4 Detailed Comparison -->
+    <h3 class="sub-heading animate">3-4. 고흥 vs 산청 심층 비교</h3>
+    <table class="compare-table animate animate-delay-1">
+      <thead><tr><th>차원</th><th>고흥</th><th class="highlight-col">산청</th><th>차별화</th></tr></thead>
+      <tbody>
+        <tr><td>프레임</td><td>임대</td><td class="highlight-col">구독경제</td><td>전국최초 구독형 빈집 행정</td></tr>
+        <tr><td>가격</td><td>초저가 1만</td><td class="highlight-col">가치기반 15~40만</td><td>서비스 패키지 정당화</td></tr>
+        <tr><td>기술</td><td>기본수리</td><td class="highlight-col">IoT+태양광+스마트홈</td><td>4차산업 접목</td></tr>
+        <tr><td>부가</td><td>없음</td><td class="highlight-col">텃밭·한방·농산물·축제</td><td>라이프스타일 통합</td></tr>
+        <tr><td>수익</td><td>재정의존</td><td class="highlight-col">구독료→자생</td><td>지속가능 BM</td></tr>
+        <tr><td>데이터</td><td>입주관리</td><td class="highlight-col">퍼널추적</td><td>과학적 환류</td></tr>
+        <tr><td>확장</td><td>지역한정</td><td class="highlight-col">표준→전국</td><td>즉시 벤치마킹</td></tr>
+        <tr><td>브랜딩</td><td>귀농이미지</td><td class="highlight-col">트렌디 구독</td><td>MZ공략</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 4: 경제성 분석 ========== -->
+<section class="section" id="sec4">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">04</span>
+      <h2 class="chapter-title">경제성 분석</h2>
+      <p class="chapter-subtitle">Financial Analysis</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <!-- 4-1 Revenue -->
+    <h3 class="sub-heading animate">4-1. 수입 계획 (백만 원)</h3>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>항목</th><th>1차(2026하)</th><th>2차(2027)</th><th>3차(2028)</th><th>합계</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">구독-라이트</td><td class="num-col">27</td><td class="num-col">108</td><td class="num-col">216</td><td class="num-col">351</td></tr>
+        <tr><td class="accent-col">구독-스탠다드</td><td class="num-col">30</td><td class="num-col">150</td><td class="num-col">300</td><td class="num-col">480</td></tr>
+        <tr><td class="accent-col">구독-패밀리</td><td class="num-col">24</td><td class="num-col">96</td><td class="num-col">192</td><td class="num-col">312</td></tr>
+        <tr><td class="accent-col">국비</td><td class="num-col">400</td><td class="num-col">600</td><td class="num-col">300</td><td class="num-col">1,300</td></tr>
+        <tr><td class="accent-col">도비</td><td class="num-col">100</td><td class="num-col">200</td><td class="num-col">100</td><td class="num-col">400</td></tr>
+        <tr><td class="accent-col">기타</td><td class="num-col">5</td><td class="num-col">20</td><td class="num-col">40</td><td class="num-col">65</td></tr>
+        <tr style="font-weight:700;background:rgba(216,243,220,0.2);"><td class="accent-col">소계</td><td class="num-col">586</td><td class="num-col">1,174</td><td class="num-col">1,148</td><td class="num-col">2,908</td></tr>
+      </tbody>
+    </table>
+
+    <div class="glass-box animate animate-delay-2" style="margin:20px 0;font-size:0.85rem;">
+      <strong style="color:var(--forest);">산출 근거</strong>
+      <ul style="list-style:none;margin-top:8px;line-height:2;">
+        <li>· 라이트: 36명 × 15만 × 12개월 × 70% = 1.08억</li>
+        <li>· 스탠다드: 30명 × 25만 × 12개월 × 67% = 1.50억</li>
+        <li>· 패밀리: 14명 × 40만 × 12개월 × 57% = 0.96억</li>
+      </ul>
+    </div>
+
+    <!-- Expenditure -->
+    <h4 class="sub-heading-sm animate">지출 계획 (백만 원)</h4>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>항목</th><th>1차</th><th>2차</th><th>3차</th><th>합계</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">리모델링</td><td class="num-col">450</td><td class="num-col">450</td><td class="num-col">450</td><td class="num-col">1,350</td></tr>
+        <tr><td class="accent-col">IoT설비</td><td class="num-col">75</td><td class="num-col">75</td><td class="num-col">75</td><td class="num-col">225</td></tr>
+        <tr><td class="accent-col">플랫폼</td><td class="num-col">150</td><td class="num-col">50</td><td class="num-col">50</td><td class="num-col">250</td></tr>
+        <tr><td class="accent-col">인건비</td><td class="num-col">54</td><td class="num-col">108</td><td class="num-col">108</td><td class="num-col">270</td></tr>
+        <tr><td class="accent-col">마케팅</td><td class="num-col">60</td><td class="num-col">80</td><td class="num-col">40</td><td class="num-col">180</td></tr>
+        <tr><td class="accent-col">유지보수</td><td class="num-col">15</td><td class="num-col">40</td><td class="num-col">60</td><td class="num-col">115</td></tr>
+        <tr><td class="accent-col">부가서비스</td><td class="num-col">20</td><td class="num-col">50</td><td class="num-col">70</td><td class="num-col">140</td></tr>
+        <tr><td class="accent-col">예비비</td><td class="num-col">82</td><td class="num-col">85</td><td class="num-col">85</td><td class="num-col">252</td></tr>
+        <tr style="font-weight:700;background:rgba(216,243,220,0.2);"><td class="accent-col">소계</td><td class="num-col">906</td><td class="num-col">938</td><td class="num-col">938</td><td class="num-col">2,782</td></tr>
+      </tbody>
+    </table>
+
+    <!-- P&L Summary -->
+    <h4 class="sub-heading-sm animate">손익 요약 (백만 원)</h4>
+    <table class="compare-table animate animate-delay-1">
+      <thead><tr><th>구분</th><th>1차</th><th>2차</th><th>3차</th><th>누계</th></tr></thead>
+      <tbody>
+        <tr><td>수입</td><td>586</td><td>1,174</td><td>1,148</td><td>2,908</td></tr>
+        <tr><td>지출</td><td>906</td><td>938</td><td>938</td><td>2,782</td></tr>
+        <tr><td>수지차</td><td style="color:var(--terracotta);font-weight:700;">-320</td><td style="color:var(--forest);font-weight:700;">+236</td><td style="color:var(--forest);font-weight:700;">+210</td><td style="color:var(--forest);font-weight:700;">+126</td></tr>
+        <tr><td>누적</td><td style="color:var(--terracotta);font-weight:700;">-320</td><td style="color:var(--terracotta);font-weight:700;">-84</td><td style="color:var(--forest);font-weight:700;">+126</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 4-2 BEP -->
+    <h3 class="sub-heading animate">4-2. 손익분기점 (BEP)</h3>
+    <div class="kpi-grid animate animate-delay-1">
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--forest);">30</div>
+        <div class="kpi-unit">개월차</div>
+        <div class="kpi-label">BEP 도달</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--forest);">80</div>
+        <div class="kpi-unit">명</div>
+        <div class="kpi-label">BEP 구독자</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--terracotta);">1,900</div>
+        <div class="kpi-unit">만원/월</div>
+        <div class="kpi-label">BEP 월수입</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--gold);">36</div>
+        <div class="kpi-unit">개월</div>
+        <div class="kpi-label">투자회수</div>
+      </div>
+    </div>
+    <div class="glass-box animate animate-delay-2" style="text-align:center;margin-top:10px;">
+      <span style="font-size:0.88rem;">자체 BEP (보조금 없이): <strong style="color:var(--terracotta);">48개월</strong></span>
+    </div>
+
+    <!-- 4-3 Funding -->
+    <h3 class="sub-heading animate">4-3. 재원 조달 계획</h3>
+    <div class="donut-wrap animate animate-delay-1">
+      <div class="donut">
+        <div class="donut-center">
+          <strong>2,850</strong>
+          <small>백만 원</small>
+        </div>
+      </div>
+      <ul class="donut-legend">
+        <li><span class="donut-dot" style="background:var(--forest);"></span><strong>국비 60%</strong>&nbsp;— 1,710백만 원<br><small style="color:#888;margin-left:22px;">지방소멸대응기금, 고향올래, 스마트도시</small></li>
+        <li><span class="donut-dot" style="background:var(--moss);"></span><strong>도비 20%</strong>&nbsp;— 570백만 원<br><small style="color:#888;margin-left:22px;">경남 인구정책</small></li>
+        <li><span class="donut-dot" style="background:var(--gold);"></span><strong>군비 15%</strong>&nbsp;— 427백만 원<br><small style="color:#888;margin-left:22px;">일반회계</small></li>
+        <li><span class="donut-dot" style="background:var(--terracotta);"></span><strong>자체 5%</strong>&nbsp;— 143백만 원<br><small style="color:#888;margin-left:22px;">구독료 재투자</small></li>
+      </ul>
+    </div>
+
+    <!-- National Funding -->
+    <h4 class="sub-heading-sm animate">국비 연계 사업</h4>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>부처</th><th>사업</th><th>항목</th><th>규모</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">행안부</td><td>지방소멸대응기금</td><td>리모델링, 플랫폼</td><td class="num-col">30억/년</td></tr>
+        <tr><td class="accent-col">행안부</td><td>고향올래</td><td>생활인구 프로그램</td><td class="num-col">5억/년</td></tr>
+        <tr><td class="accent-col">국토부</td><td>빈집정비</td><td>실태조사, 정비</td><td class="num-col">10억/년</td></tr>
+        <tr><td class="accent-col">과기부</td><td>스마트시티</td><td>IoT인프라</td><td class="num-col">20억/년</td></tr>
+        <tr><td class="accent-col">농식품부</td><td>귀농귀촌</td><td>수리비, 정착금</td><td class="num-col">5억/년</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 5: 실행 로드맵 ========== -->
+<section class="section" id="sec5">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">05</span>
+      <h2 class="chapter-title">실행 로드맵</h2>
+      <p class="chapter-subtitle">Implementation Roadmap</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <!-- Phase 1 -->
+    <h3 class="sub-heading animate">5-1. Phase 1 — 기반 구축 (2026.07~12)</h3>
+    <div class="gantt animate animate-delay-1">
+      <table>
+        <thead>
+          <tr><th>과제</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>담당</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TF·조례</td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td></td><td></td><td></td><td>기획예산</td></tr>
+          <tr><td>전수조사</td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td></td><td></td><td>지역발전</td></tr>
+          <tr><td>소유주협약 15채</td><td></td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td></td><td>지역발전</td></tr>
+          <tr><td>플랫폼개발</td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td>전산</td></tr>
+          <tr><td>IoT사양</td><td></td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td></td><td></td><td>미래전략</td></tr>
+          <tr><td>1차리모델링 5채</td><td></td><td></td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td>지역발전</td></tr>
+          <tr><td>상품기획</td><td></td><td></td><td></td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td>미래전략</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Phase 2 -->
+    <h3 class="sub-heading animate">Phase 2 — 서비스 론칭 (2027)</h3>
+    <div class="gantt animate animate-delay-1">
+      <table>
+        <thead>
+          <tr><th>과제</th><th>1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>담당</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1차완공 5채</td><td><span class="gantt-bar"></span></td><td></td><td></td><td></td><td>지역발전</td></tr>
+          <tr><td>서비스오픈</td><td><span class="gantt-bar"></span></td><td></td><td></td><td></td><td>미래전략</td></tr>
+          <tr><td>2차착공 15채</td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td></td><td>지역발전</td></tr>
+          <tr><td>앱출시</td><td><span class="gantt-bar"></span></td><td></td><td></td><td></td><td>전산</td></tr>
+          <tr><td>SNS마케팅</td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td>관광진흥</td></tr>
+          <tr><td>모델하우스</td><td></td><td><span class="gantt-bar"></span></td><td></td><td></td><td>미래전략</td></tr>
+          <tr><td>2차완공</td><td></td><td></td><td><span class="gantt-bar"></span></td><td></td><td>지역발전</td></tr>
+          <tr><td>피드백개선</td><td></td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td>미래전략</td></tr>
+          <tr><td>3차착공 15채</td><td></td><td></td><td></td><td><span class="gantt-bar"></span></td><td>지역발전</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Phase 3 -->
+    <h3 class="sub-heading animate">Phase 3 — 확대·자립 (2028)</h3>
+    <div class="gantt animate animate-delay-1">
+      <table>
+        <thead>
+          <tr><th>과제</th><th>1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>담당</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>3차완공 누계50</td><td><span class="gantt-bar"></span></td><td></td><td></td><td></td><td>지역발전</td></tr>
+          <tr><td>300명달성</td><td></td><td><span class="gantt-bar"></span></td><td></td><td></td><td>미래전략</td></tr>
+          <tr><td>민간위탁검토</td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td></td><td>기획예산</td></tr>
+          <tr><td>로컬벤처</td><td></td><td></td><td><span class="gantt-bar"></span></td><td><span class="gantt-bar"></span></td><td>행정교육</td></tr>
+          <tr><td>벤치마킹</td><td></td><td></td><td></td><td><span class="gantt-bar"></span></td><td>미래전략</td></tr>
+          <tr><td>성과평가</td><td></td><td></td><td></td><td><span class="gantt-bar"></span></td><td>TF전체</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5-2 Risk Matrix -->
+    <h3 class="sub-heading animate">5-2. 리스크 매트릭스</h3>
+    <div class="risk-grid animate animate-delay-1">
+      <div class="risk-card risk-high">
+        <span class="risk-badge">높음</span>
+        <div class="risk-title">소유주 거부</div>
+        <div class="risk-detail">
+          <strong>가능성:</strong> 중 &nbsp;|&nbsp; <strong>영향:</strong> 높음<br>
+          <strong>대응:</strong> 인센티브 + 이장 설득 + 홍보대사
+        </div>
+      </div>
+      <div class="risk-card risk-high">
+        <span class="risk-badge">높음</span>
+        <div class="risk-title">모집 미달</div>
+        <div class="risk-detail">
+          <strong>가능성:</strong> 중 &nbsp;|&nbsp; <strong>영향:</strong> 높음<br>
+          <strong>대응:</strong> 무료체험 + 인플루언서 + 기부자 안내
+        </div>
+      </div>
+      <div class="risk-card risk-mid">
+        <span class="risk-badge">중간</span>
+        <div class="risk-title">IoT 고장</div>
+        <div class="risk-detail">
+          <strong>가능성:</strong> 중 &nbsp;|&nbsp; <strong>영향:</strong> 중<br>
+          <strong>대응:</strong> 24시간 모니터 + 유지보수 계약 + 보증 3년
+        </div>
+      </div>
+      <div class="risk-card risk-mid">
+        <span class="risk-badge">중간</span>
+        <div class="risk-title">국비 삭감</div>
+        <div class="risk-detail">
+          <strong>가능성:</strong> 낮음 &nbsp;|&nbsp; <strong>영향:</strong> 높음<br>
+          <strong>대응:</strong> 분산 신청 + 자체 수익 + 시범사업
+        </div>
+      </div>
+      <div class="risk-card risk-low">
+        <span class="risk-badge">낮음</span>
+        <div class="risk-title">주민 갈등</div>
+        <div class="risk-detail">
+          <strong>가능성:</strong> 낮음 &nbsp;|&nbsp; <strong>영향:</strong> 중<br>
+          <strong>대응:</strong> 오리엔테이션 + 공동텃밭 + 축제 참여
+        </div>
+      </div>
+      <div class="risk-card risk-mid">
+        <span class="risk-badge">중간</span>
+        <div class="risk-title">안전 문제</div>
+        <div class="risk-detail">
+          <strong>가능성:</strong> 낮음 &nbsp;|&nbsp; <strong>영향:</strong> 높음<br>
+          <strong>대응:</strong> 안전진단 + 부적합 제외 + 보험
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal Basis -->
+    <h4 class="sub-heading-sm animate">법적 근거</h4>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>구분</th><th>법령</th><th>조항</th><th>활용</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">상위법</td><td>빈집특례법</td><td>제2조, 제15조</td><td>실태조사·정비</td></tr>
+        <tr><td class="accent-col">상위법</td><td>인구감소특별법</td><td>제10조</td><td>생활인구</td></tr>
+        <tr><td class="accent-col">상위법</td><td>지방소멸기금계획</td><td>제5조</td><td>기금투입</td></tr>
+        <tr><td class="accent-col">자치</td><td>산청군 빈집조례</td><td>전문</td><td>절차근거</td></tr>
+        <tr><td class="accent-col">자치</td><td>(제정필요) 구독조례</td><td>—</td><td>서비스근거</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 6: 기대효과 ========== -->
+<section class="section" id="sec6">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">06</span>
+      <h2 class="chapter-title">기대효과</h2>
+      <p class="chapter-subtitle">Expected Impact</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <!-- 6-1 KPI Dashboard -->
+    <h3 class="sub-heading animate">6-1. 핵심 성과 지표 (KPI)</h3>
+    <div class="kpi-grid animate animate-delay-1">
+      <div class="kpi-card kpi-large">
+        <div class="kpi-number">300</div>
+        <div class="kpi-unit">명</div>
+        <div class="kpi-label">구독자 (3차년도)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--forest);">50</div>
+        <div class="kpi-unit">채</div>
+        <div class="kpi-label">세컨하우스</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--terracotta);">12</div>
+        <div class="kpi-unit">억 원</div>
+        <div class="kpi-label">소비 유발</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--gold);">45</div>
+        <div class="kpi-unit">명</div>
+        <div class="kpi-label">전입 인구</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--forest);">75</div>
+        <div class="kpi-unit">%</div>
+        <div class="kpi-label">갱신율</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--moss);">15</div>
+        <div class="kpi-unit">%</div>
+        <div class="kpi-label">전입 전환율</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" style="color:var(--gold);">30</div>
+        <div class="kpi-unit">개</div>
+        <div class="kpi-label">일자리 창출</div>
+      </div>
+    </div>
+
+    <!-- KPI Detail Table -->
+    <table class="ed-table animate animate-delay-2">
+      <thead><tr><th>KPI</th><th>단위</th><th>1차</th><th>2차</th><th>3차</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">세컨하우스</td><td>채</td><td class="num-col">5</td><td class="num-col">20</td><td class="num-col">50</td><td>누계</td></tr>
+        <tr><td class="accent-col">구독자</td><td>명</td><td class="num-col">30</td><td class="num-col">120</td><td class="num-col">300</td><td>월평균</td></tr>
+        <tr><td class="accent-col">갱신율</td><td>%</td><td class="num-col">—</td><td class="num-col">65</td><td class="num-col">75</td><td>재구독</td></tr>
+        <tr><td class="accent-col">소비유발</td><td>억원</td><td class="num-col">1.5</td><td class="num-col">5.0</td><td class="num-col">12.0</td><td>월40만/인</td></tr>
+        <tr><td class="accent-col">전입율</td><td>%</td><td class="num-col">—</td><td class="num-col">8</td><td class="num-col">15</td><td>1년+구독자</td></tr>
+        <tr><td class="accent-col">전입인구</td><td>명</td><td class="num-col">—</td><td class="num-col">10</td><td class="num-col">45</td><td>누계</td></tr>
+        <tr><td class="accent-col">일자리</td><td>개</td><td class="num-col">5</td><td class="num-col">15</td><td class="num-col">30</td><td>직접고용</td></tr>
+        <tr><td class="accent-col">빈집감소</td><td>%</td><td class="num-col">0.2</td><td class="num-col">0.7</td><td class="num-col">1.8</td><td>총빈집대비</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Before / After -->
+    <h4 class="sub-heading-sm animate">Before → After (2028)</h4>
+    <div class="before-after animate animate-delay-1">
+      <div class="ba-col before">
+        <div class="ba-title" style="color:var(--terracotta);">Before</div>
+        <div class="ba-item"><span>활용 빈집</span><span class="ba-val">0채</span></div>
+        <div class="ba-item"><span>구독자</span><span class="ba-val">0명</span></div>
+        <div class="ba-item"><span>소비액</span><span class="ba-val">0원</span></div>
+        <div class="ba-item"><span>전입</span><span class="ba-val">0명</span></div>
+        <div class="ba-item"><span>빈집 민원</span><span class="ba-val">50건+</span></div>
+        <div class="ba-item"><span>일자리</span><span class="ba-val">0개</span></div>
+      </div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-col after">
+        <div class="ba-title" style="color:var(--forest);">After 2028</div>
+        <div class="ba-item"><span>활용 빈집</span><span class="ba-val" style="color:var(--forest);">50채</span></div>
+        <div class="ba-item"><span>구독자</span><span class="ba-val" style="color:var(--forest);">300명</span></div>
+        <div class="ba-item"><span>소비액</span><span class="ba-val" style="color:var(--forest);">12억</span></div>
+        <div class="ba-item"><span>전입</span><span class="ba-val" style="color:var(--forest);">45명</span></div>
+        <div class="ba-item"><span>빈집 민원</span><span class="ba-val" style="color:var(--forest);">30건 이하 <small>(▼40%)</small></span></div>
+        <div class="ba-item"><span>일자리</span><span class="ba-val" style="color:var(--forest);">30개</span></div>
+      </div>
+    </div>
+
+    <!-- 6-2 Conversion Funnel -->
+    <h3 class="sub-heading animate">6-2. 전환 퍼널</h3>
+    <div class="funnel animate animate-delay-1">
+      <div class="funnel-step">
+        <strong>관광객 200만명</strong>
+        <span class="funnel-rate">▼ 0.5%</span>
+      </div>
+      <div class="funnel-step">
+        <strong>관계인구 10,000명</strong>
+        <span class="funnel-rate">▼ 3.0%</span>
+      </div>
+      <div class="funnel-step">
+        <strong>생활인구 300명</strong>
+        <span class="funnel-rate">▼ 15.0%</span>
+      </div>
+      <div class="funnel-step">
+        <strong>정주인구 45명</strong>
+        <span class="funnel-rate">기존 5~7년 → 구독모델 1~2년 단축</span>
+      </div>
+    </div>
+
+    <!-- Conversion Strategy -->
+    <h4 class="sub-heading-sm animate">단계별 전환 전략</h4>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>단계</th><th>전략</th><th>도구</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">관광→관계</td><td>기부제, SNS마케팅</td><td>관광주민증, 답례품</td></tr>
+        <tr><td class="accent-col">관계→생활</td><td>구독체험, 무료1박</td><td>러스틱라이프앱</td></tr>
+        <tr><td class="accent-col">생활→정주</td><td>전입시 구독료면제+정착금</td><td>귀농귀촌패키지</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 7: 확산 가능성 ========== -->
+<section class="section" id="sec7">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">07</span>
+      <h2 class="chapter-title">확산 가능성</h2>
+      <p class="chapter-subtitle">Scalability</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">표준화</td><td>IoT사양서, 등급체계, 앱템플릿, 매뉴얼</td></tr>
+        <tr><td class="accent-col">적용조건</td><td>빈집 + 조례 + 지역콘텐츠 1+</td></tr>
+        <tr><td class="accent-col">대상</td><td>89개 인구감소지역 중 빈집 100채+</td></tr>
+        <tr><td class="accent-col">모델</td><td>산청 = '원조' → 타 지역 변경 도입</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Spread Scenario -->
+    <h3 class="sub-heading animate">확산 시나리오</h3>
+    <div class="spread-grid animate animate-delay-1">
+      <div class="spread-card">
+        <span class="spread-phase">Pilot</span>
+        <div class="spread-period">시범 (2026~28)</div>
+        <div class="spread-stat">50<small style="font-size:0.8rem;">채</small></div>
+        <div class="spread-detail">산청 · 구독자 300명</div>
+      </div>
+      <div class="spread-card" style="border:2px solid var(--forest);">
+        <span class="spread-phase">Phase 1</span>
+        <div class="spread-period">1기 (2029~30)</div>
+        <div class="spread-stat">200<small style="font-size:0.8rem;">채</small></div>
+        <div class="spread-detail">경남 5군 · 1,200명</div>
+      </div>
+      <div class="spread-card">
+        <span class="spread-phase">Nationwide</span>
+        <div class="spread-period">전국 (2031~)</div>
+        <div class="spread-stat">1,000<small style="font-size:0.8rem;">채</small></div>
+        <div class="spread-detail">20개 지자체 · 6,000명</div>
+      </div>
+    </div>
+
+    <!-- Beneficiaries -->
+    <h4 class="sub-heading-sm animate">수혜자 현황</h4>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>대상</th><th>직접</th><th>간접</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">구독자</td><td class="num-col">300</td><td class="num-col">900</td><td>가족 3인</td></tr>
+        <tr><td class="accent-col">소유주</td><td class="num-col">50가구</td><td class="num-col">100</td><td>임대수입</td></tr>
+        <tr><td class="accent-col">상인·농가</td><td class="num-col">—</td><td class="num-col">500</td><td>소비수혜</td></tr>
+        <tr><td class="accent-col">주민</td><td class="num-col">—</td><td class="num-col">33,259</td><td>세수·일자리</td></tr>
+        <tr style="font-weight:700;background:rgba(216,243,220,0.2);"><td class="accent-col">합계</td><td class="num-col">350+</td><td class="num-col">34,700</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== SECTION 8: 계속성 ========== -->
+<section class="section" id="sec8">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">08</span>
+      <h2 class="chapter-title">계속성</h2>
+      <p class="chapter-subtitle">Sustainability Plan</p>
+      <div class="chapter-line"></div>
+    </div>
+
+    <!-- Revenue Projection -->
+    <h3 class="sub-heading animate">수익 전망 (5개년)</h3>
+    <table class="ed-table animate animate-delay-1">
+      <thead><tr><th>연차</th><th>신규</th><th>갱신</th><th>총</th><th>월수입</th><th>연수입</th></tr></thead>
+      <tbody>
+        <tr><td class="accent-col">1차(2026하)</td><td class="num-col">30</td><td class="num-col">—</td><td class="num-col">30</td><td class="num-col">630만</td><td class="num-col">0.4억</td></tr>
+        <tr><td class="accent-col">2차(2027)</td><td class="num-col">100</td><td class="num-col">20</td><td class="num-col">120</td><td class="num-col">2,640만</td><td class="num-col">3.2억</td></tr>
+        <tr><td class="accent-col">3차(2028)</td><td class="num-col">150</td><td class="num-col">150</td><td class="num-col">300</td><td class="num-col">6,600만</td><td class="num-col">7.9억</td></tr>
+        <tr><td class="accent-col">4차(2029)</td><td class="num-col">100</td><td class="num-col">250</td><td class="num-col">350</td><td class="num-col">7,700만</td><td class="num-col">9.2억</td></tr>
+        <tr><td class="accent-col">5차(2030)</td><td class="num-col">50</td><td class="num-col">300</td><td class="num-col">350</td><td class="num-col">7,700만</td><td class="num-col">9.2억</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 민간 이양 -->
+    <h3 class="sub-heading animate">민간 이양 로드맵</h3>
+    <div class="steps-flow animate animate-delay-1" style="grid-template-columns:repeat(3,1fr);">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <span class="step-label">직영</span>
+        <h4 class="step-title">2026~28</h4>
+        <ul class="step-list">
+          <li>산청군 TF</li>
+          <li>직접 운영</li>
+          <li>초기 안정화</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <span class="step-label">협력</span>
+        <h4 class="step-title">2029~30</h4>
+        <ul class="step-list">
+          <li>사회적기업</li>
+          <li>군 감독</li>
+          <li>역량 이전</li>
+        </ul>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <span class="step-label">민간</span>
+        <h4 class="step-title">2031~</h4>
+        <ul class="step-list">
+          <li>로컬벤처</li>
+          <li>정책지원</li>
+          <li>자립</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="glass-box animate animate-delay-2" style="margin-top:20px;">
+      <strong style="color:var(--forest);">이양 조건</strong>
+      <p style="margin-top:8px;font-size:0.9rem;">갱신율 70%+ · 만족도 80+ · 흑자 2년 연속</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 9: 참고자료 ========== -->
+<section class="section" id="sec9" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="chapter-opener animate">
+      <span class="chapter-num">09</span>
+      <h2 class="chapter-title">참고자료</h2>
+      <p class="chapter-subtitle">References</p>
+      <div class="chapter-line"></div>
+    </div>
+    <ol class="ref-list animate animate-delay-1">
+      <li>「빈집 및 소규모주택 정비에 관한 특례법」 (법률 제19465호)</li>
+      <li>「인구감소지역 지원 특별법」 (법률 제18990호)</li>
+      <li>산청군 빈집 정비 조례</li>
+      <li>행정안전부, 「2025 지방소멸대응기금 운용계획」</li>
+      <li>행정안전부, 「고향올래(GO鄕ALL來) 사업 안내」, 2025</li>
+      <li>국토교통부, 「빈집실태조사 결과보고서」, 2024</li>
+      <li>과학기술정보통신부, 「스마트시티 챌린지 사업 공모 안내」, 2025</li>
+      <li>고흥군, 「고흥스테이 운영 현황 보고」, 2025</li>
+      <li>한국농촌경제연구원, 「귀농귀촌 동향과 정책과제」, 2024</li>
+      <li>산청군 내부자료: 빈집 현황 및 인구통계 (2024~2025)</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <p>본 제안서는 산청군의 지속 가능한 발전과 생활인구 유입 확대를 위해 작성되었습니다.</p>
+  <strong>🏔️ 산엔청 러스틱 라이프 — 구독으로 시작하는 두 번째 삶</strong>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// IntersectionObserver for entrance animations
+document.addEventListener('DOMContentLoaded', () => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+  // Bar chart animation
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bars = entry.target.querySelectorAll('.bar-fill');
+        bars.forEach((bar, i) => {
+          setTimeout(() => {
+            bar.style.width = bar.dataset.width;
+          }, i * 200);
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.bar-chart').forEach(el => barObserver.observe(el));
+});
+</script>
+</body>
+</html>
